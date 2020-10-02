@@ -2,13 +2,10 @@
 ## 0 - tile layer 
 ### Layer format
 ```yaml
-### i/j - position in grid
-### N/W/S/E - in tile kind
 data:
-- [asphalt, asphalt]
-- [asphalt, asphalt]
-- [straight/W, grass]
-- [grass, grass]
+- pose: [int, int, int]
+  angle: str # N,W,S,E
+  type: str # A,B,C,D
 tile_size: float
 ```
 
@@ -16,8 +13,7 @@ tile_size: float
 ### Layer format
 ```yaml
 data:
-- sign_type: str # stop/oneway-right/etc
-  pos: [int, int, <slot>] or [float, float, float, float, float, float]
+- pose: [int, int, <slot>] or [float, float, float, float, float, float]
   tag_id: int # 1/6/etc
 ```
 
@@ -25,8 +21,7 @@ data:
 ### Layer format
 ```yaml
 data:
-- tag_type: str # Localization/StreetName/etc
-  pos: [int, int, <slot>] or [float, float, float, float, float, float]
+- pose: [int, int, <slot>] or [float, float, float, float, float, float]
   tag_id: int # 152/446/etc
 ```
 
@@ -35,8 +30,8 @@ data:
 ```yaml
 data:
 - hostname: str # watchtower01
-  pos: [???]
-  camera_pose: [???]
+  pose: [float, float, float, float, float, float]
+  camera_pose: [...]                                 # question about format/config
 ```
 
 ## 4 - regions layer
@@ -53,17 +48,17 @@ data:
 ### Layer format
 ```yaml
 data:
-- kind: str # duckie/bot. for duckiebot can use: duckiebot/DB18 to determine type of dB
-  pose: [float,float,float]
-  ID: int/str
-  color: [int,int,int] or HEX-str
+- kind: str
+  pose: [float, float, float, float, float, float]
+  ID: int/str                           # question
+  # color: [int,int,int] or HEX-str     # question: config?
 ```
 
 ## 6 - decorations (i.e., static things)
 ```yaml
 data:
 - kind: str # house/tree/etc
-  pos: [???]
-  size: float
-  mesh: [str, str]
+  pose: [float, float, float, float, float, float]
+  size: float                           # question
+  mesh: [str, str]                      # question
 ```
