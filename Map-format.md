@@ -5,7 +5,7 @@
 data:
 - pose: [int, int, int]
   angle: str # N,W,S,E
-  type: str # A,B,C,D
+  type: str # straight ,curve, 3way, 4way
 tile_size: float
 ```
 ### Example
@@ -13,16 +13,16 @@ tile_size: float
 data:
 - pose: [0, 0, 0]
   angle: W
-  type: D
+  type: straight
 - pose: [0, 1, 0]
   angle: W
-  type: C
+  type: curve
 - pose: [1, 1, 0]
   angle: N
-  type: D
+  type: straight
 - pose: [1, 0, 0]
   angle: S
-  type: A
+  type: 4way
 tile_size: 0.585
 ```
 ## 1 - traffic signs layer
